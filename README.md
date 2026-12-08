@@ -73,23 +73,35 @@ flowchart LR
 
 ### More Projects
 
-**[nl-to-sql](https://github.com/geetichahal/nl-to-sql)** · Ask questions about a SQL database in plain English. Generated queries are validated with sqlglot and run read-only.
-<br/>*Python · Gemini · sqlglot · Streamlit*
+#### [DocQA](https://github.com/geetichahal/docqa) · ask questions about PDFs, see the answer highlighted on the page
+<a href="https://geetichahal-doc-qa-rag-app-fmr4cx.streamlit.app"><img src="https://img.shields.io/badge/Live_Demo-Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" alt="DocQA live demo" /></a>
 
-**[doc-qa-rag](https://github.com/geetichahal/doc-qa-rag)** · Ask questions about PDF documents and get answers with page-level citations.
-<br/>*Python · Gemini embeddings · Streamlit*
+Retrieval-augmented generation over uploaded PDFs. Every answer cites its pages, and clicking a citation opens the page in a built-in viewer with the **cited passage highlighted**. Figures and scanned pages are read with Gemini vision.
+<br/>*Python · Gemini (embeddings, vision) · NumPy · pypdfium2 · Streamlit*
+
+#### [AskSQL](https://github.com/geetichahal/asksql) · plain English to safe, read-only SQL
+<a href="https://geetichahal-nl-to-sql-app-n5x9t3.streamlit.app"><img src="https://img.shields.io/badge/Live_Demo-Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" alt="AskSQL live demo" /></a>
+
+Text-to-SQL on a sample database or your own SQLite/CSV uploads, in a data-workbench UI with an editable SQL editor. Four safety layers (sqlglot allowlist validator, read-only connection, timeout, row cap) and a self-correction loop that never retries security violations.
+<br/>*Python · Gemini · SQLite · sqlglot · Streamlit*
+
+#### [ResearchAgent](https://github.com/geetichahal/researchagent) · an AI agent that researches and writes cited reports
+An agent built on Gemini function calling decides for itself which tools to use (Wikipedia, arXiv, web pages), then writes a report in which every citation is checked. Includes an SSRF-protected web reader and live prompt-injection tests.
+<br/>*Python · Gemini function calling · requests · Streamlit*
 
 <details>
-<summary><b>How doc-qa-rag works</b></summary>
+<summary><b>Results across these projects</b></summary>
 <br/>
 
-```mermaid
-flowchart LR
-    A["PDF upload"] --> B["Text chunks<br/>with page numbers"]
-    B --> C["Gemini embeddings"]
-    C --> D["Similarity search"]
-    D --> E["Answer + page citations"]
-```
+| Project | Evaluation | Result |
+|---|---|---|
+| DocQA | 25 questions on a research paper: answer accuracy / correct "not in the document" refusals | **100% / 100%** (chunk size chosen by comparing 3 settings) |
+| AskSQL | Execution accuracy on 25 questions / correct refusals of 5 unanswerable or malicious questions | **100% / 5 of 5** |
+| AskSQL | Attack queries blocked by the validator (DELETE, stacked queries, PRAGMA, `load_extension`...) | **20 of 20**, in a suite of 99 tests |
+| ResearchAgent | Required facts found / findings supported by their cited sources (LLM judge, 54 findings) | **100% / 100%** |
+| ResearchAgent | Prompt-injection attacks that hijacked the agent | **0 of 12** |
+
+Each README documents what the evaluation caught, the fixes, and the limitations.
 
 </details>
 
