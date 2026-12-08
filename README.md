@@ -86,6 +86,8 @@ Text-to-SQL on a sample database or your own SQLite/CSV uploads, in a data-workb
 <br/>*Python · Gemini · SQLite · sqlglot · Streamlit*
 
 #### [ResearchAgent](https://github.com/geetichahal/researchagent) · an AI agent that researches and writes cited reports
+<a href="https://geetichahal-researchagent-app-oy8l7o.streamlit.app"><img src="https://img.shields.io/badge/Live_Demo-Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" alt="ResearchAgent live demo" /></a>
+
 An agent built on Gemini function calling decides for itself which tools to use (Wikipedia, arXiv, web pages), then writes a report in which every citation is checked. Includes an SSRF-protected web reader and live prompt-injection tests.
 <br/>*Python · Gemini function calling · requests · Streamlit*
 
