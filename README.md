@@ -1,0 +1,124 @@
+<div align="center">
+
+# Geeti
+
+### AI/ML Engineer · LLM Agents · Workflow Automation · RAG
+
+<img src="https://readme-typing-svg.demolab.com?font=Inter&weight=500&size=18&pause=1400&color=2F81F7&center=true&vCenter=true&width=640&lines=Building+LLM+agents+that+validate+and+repair+their+own+output;Turning+natural+language+into+working+automations;B.Tech+CSE+(AI%2FML)+%C2%B7+Bennett+University+%C2%B7+Final+year" alt="intro" />
+
+<a href="https://www.linkedin.com/in/geeti-aa697325b"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+<a href="https://geetichahal.github.io/flowforge/"><img src="https://img.shields.io/badge/FlowForge-Live_Demo-2F81F7?style=for-the-badge&logo=githubpages&logoColor=white" alt="FlowForge live demo" /></a>
+<img src="https://img.shields.io/badge/Open_to-Internships-2EA44F?style=for-the-badge" alt="Open to internships" />
+
+</div>
+
+---
+
+### About Me
+
+I'm Geeti, a final-year Computer Science student at Bennett University, specialising in AI and Machine Learning.
+
+I'm curious by nature and like taking the unconventional route. Instead of stopping at tutorials, I build complete systems end to end, from the agent logic to the tests, the evaluation and a live demo anyone can try. I care about AI that is practical, runs locally, and is honest about what it can and can't do.
+
+I learn fast, enjoy figuring things out on my own, and I'm looking for a team where I can build and ship real AI products.
+
+---
+
+### Featured Project: [FlowForge](https://github.com/geetichahal/flowforge)
+
+**Describe an automation in one sentence and get a Flowise flow, an n8n workflow and a Python script, all validated and dry-run.**
+
+```mermaid
+flowchart LR
+    A["Plain-English request"] --> B["Planner agent<br/>Ollama · Qwen3"]
+    B --> C{"Validator"}
+    C -- "errors found" --> D["Self-correction<br/>up to 3 attempts"]
+    D --> B
+    C -- "valid" --> E["Flowise flow"]
+    C -- "valid" --> F["n8n workflow"]
+    C -- "valid" --> G["Python script"]
+    E --> H["Dry-run simulator<br/>step-by-step trace"]
+    F --> H
+    G --> H
+```
+
+<details>
+<summary><b>Results</b></summary>
+<br/>
+
+| Metric | Result |
+|---|---|
+| Held-out requests, correct steps (LLM planner) | **28 / 30** |
+| Generated workflows imported into Flowise 3.1.4 | **52 / 52** |
+| Generated workflows imported into n8n 2.49.5 | **52 / 52** |
+| Automated tests | **50** |
+| Faults repaired by self-correction (all sets) | **100%** |
+
+</details>
+
+<details>
+<summary><b>Engineering highlights</b></summary>
+<br/>
+
+- Flowise nodes are rebuilt from the platform's own compiled definitions, so exports match the real canvas format
+- Safe by default: simulation first, human approval before every live action, no credentials in generated output
+- Runs fully local and free; the web demo runs the Python engine in the browser via Pyodide
+- One-click deploy into Flowise, including variables and saved credentials
+
+**Stack:** Python · Ollama · Flowise · n8n · FastAPI · Pyodide · pytest
+
+</details>
+
+---
+
+### More Projects
+
+**[nl-to-sql](https://github.com/geetichahal/nl-to-sql)** · Ask questions about a SQL database in plain English. Generated queries are validated with sqlglot and run read-only.
+<br/>*Python · Gemini · sqlglot · Streamlit*
+
+**[doc-qa-rag](https://github.com/geetichahal/doc-qa-rag)** · Ask questions about PDF documents and get answers with page-level citations.
+<br/>*Python · Gemini embeddings · Streamlit*
+
+<details>
+<summary><b>How doc-qa-rag works</b></summary>
+<br/>
+
+```mermaid
+flowchart LR
+    A["PDF upload"] --> B["Text chunks<br/>with page numbers"]
+    B --> C["Gemini embeddings"]
+    C --> D["Similarity search"]
+    D --> E["Answer + page citations"]
+```
+
+</details>
+
+---
+
+### Tech Stack
+
+<p>
+  <img src="https://skillicons.dev/icons?i=python,js,html,css,fastapi,git,github,githubactions,linux,vscode" alt="skills" />
+</p>
+
+<details>
+<summary><b>Full skills breakdown</b></summary>
+<br/>
+
+| Area | Skills |
+|---|---|
+| **Languages** | Python, JavaScript, SQL, HTML/CSS |
+| **AI / ML** | LLM agents, retrieval-augmented generation, text-to-SQL, embeddings, prompt engineering, evaluation |
+| **Models & Platforms** | Ollama, Gemini API, Flowise, n8n |
+| **Frameworks** | FastAPI, Streamlit, Gradio |
+| **Tools** | Git, GitHub Actions, GitHub Pages, pytest, Linux |
+
+</details>
+
+---
+
+### Currently
+
+- Building agent systems that verify and correct their own output
+- Evaluating local LLMs on constrained hardware
+- Looking for AI/ML internships and collaborations
