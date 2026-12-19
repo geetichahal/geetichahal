@@ -25,7 +25,7 @@ I learn fast, enjoy figuring things out on my own, and I'm looking for a team wh
 
 ---
 
-### Latest Project: [SynqAI](https://github.com/geetichahal/synqai)
+### Featured Project: [SynqAI](https://github.com/geetichahal/synqai)
 
 **Every free AI model, one chat. When one runs out, the next takes over.**
 
@@ -80,7 +80,7 @@ The evaluation also caught two real bugs, both fixed: the spending cap could be 
 
 ---
 
-### Featured Project: [FlowForge](https://github.com/geetichahal/flowforge)
+### Capstone Project: [FlowForge](https://github.com/geetichahal/flowforge)
 
 **Describe an automation in one sentence and get a Flowise flow, an n8n workflow and a Python script, all validated and dry-run.**
 
