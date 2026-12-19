@@ -4,9 +4,10 @@
 
 ### AI/ML Engineer · LLM Agents · Workflow Automation · RAG
 
-<img src="https://readme-typing-svg.demolab.com?font=Inter&weight=500&size=18&pause=1400&color=2F81F7&center=true&vCenter=true&width=640&lines=Building+LLM+agents+that+validate+and+repair+their+own+output;Turning+natural+language+into+working+automations;B.Tech+CSE+(AI%2FML)+%C2%B7+Bennett+University+%C2%B7+Final+year" alt="intro" />
+<img src="https://readme-typing-svg.demolab.com?font=Inter&weight=500&size=18&pause=1400&color=2F81F7&center=true&vCenter=true&width=640&lines=Every+free+AI+model,+one+chat+%C2%B7+SynqAI;Building+LLM+agents+that+validate+and+repair+their+own+output;Turning+natural+language+into+working+automations;B.Tech+CSE+(AI%2FML)+%C2%B7+Bennett+University+%C2%B7+Final+year" alt="intro" />
 
 <a href="https://www.linkedin.com/in/geeti-aa697325b"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+<a href="https://synqai-nu.vercel.app"><img src="https://img.shields.io/badge/SynqAI-Live_App-8B5CF6?style=for-the-badge&logo=vercel&logoColor=white" alt="SynqAI live app" /></a>
 <a href="https://geetichahal.github.io/flowforge/"><img src="https://img.shields.io/badge/FlowForge-Live_Demo-2F81F7?style=for-the-badge&logo=githubpages&logoColor=white" alt="FlowForge live demo" /></a>
 <img src="https://img.shields.io/badge/Open_to-Internships-2EA44F?style=for-the-badge" alt="Open to internships" />
 
@@ -21,6 +22,61 @@ I'm Geeti, a final-year Computer Science student at Bennett University, speciali
 I'm curious by nature and like taking the unconventional route. Instead of stopping at tutorials, I build complete systems end to end, from the agent logic to the tests, the evaluation and a live demo anyone can try. I care about AI that is practical, runs locally, and is honest about what it can and can't do.
 
 I learn fast, enjoy figuring things out on my own, and I'm looking for a team where I can build and ship real AI products.
+
+---
+
+### Latest Project: [SynqAI](https://github.com/geetichahal/synqai)
+
+**Every free AI model, one chat. When one runs out, the next takes over.**
+
+<a href="https://synqai-nu.vercel.app"><img src="https://img.shields.io/badge/Live-synqai--nu.vercel.app-8B5CF6?style=flat-square&logo=vercel&logoColor=white" alt="SynqAI live" /></a>
+
+A full-stack chat app that rotates across your own free API keys (Gemini, Groq, Cerebras, NVIDIA, Mistral, OpenRouter). Before a provider's rate limit or daily quota is hit, the conversation moves to the next model with its context intact. Accounts, chats, keys and memory are encrypted at rest and synced across devices.
+
+```mermaid
+flowchart LR
+    A["Your message"] --> B["Router<br/>quota tracker"]
+    B --> C["Gemini"]
+    B -- "near limit" --> D["Groq"]
+    B -- "near limit" --> E["Cerebras / NVIDIA / Mistral / OpenRouter"]
+    B -. "last resort, under a hard monthly cap" .-> F["Paid lane<br/>OpenAI · Claude"]
+    C --> G["Answer<br/>context carried over"]
+    D --> G
+    E --> G
+    F --> G
+```
+
+<details>
+<summary><b>Results</b></summary>
+<br/>
+
+| Evaluation | Result |
+|---|---|
+| Heavy 1,450-question day: one free key vs SynqAI | **68%** answered vs **all** answered |
+| Refused requests: SynqAI vs switching only after errors | **1** vs **1,179** |
+| Streams broken halfway that kept the conversation intact | **200 / 200** |
+| Spending cap held across random months (English, code, Hindi, emoji) | **500 / 500** |
+| Tokens saved by memory over a 40-turn chat | **64%** fewer |
+| Live check with a real Gemini key | **5 / 5** correct |
+| Automated tests | **358** unit and integration tests, plus an evaluation suite and browser tests |
+
+The evaluation also caught two real bugs, both fixed: the spending cap could be passed by a few cents, and the leaderboard over-weighted small speed differences.
+
+</details>
+
+<details>
+<summary><b>Features</b></summary>
+<br/>
+
+- Automatic switching between free providers, a model picker, and a choice of which model goes first
+- Compare mode: one question to 2 or 3 models side by side
+- Memory shared across providers, chat history, file uploads (PDF, Word, text, CSV), voice typing, prompt improver, KaTeX maths
+- Quota dashboard, a personal model leaderboard, and an optional paid lane with budget alerts
+- Email accounts with confirmation and password reset; installable on phone and desktop; light and dark themes
+
+**Stack:** Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Better Auth · Postgres (Neon) · Drizzle ORM · Vitest · Vercel
+
+</details>
 
 ---
 
@@ -112,7 +168,7 @@ Each README documents what the evaluation caught, the fixes, and the limitations
 ### Tech Stack
 
 <p>
-  <img src="https://skillicons.dev/icons?i=python,js,html,css,fastapi,git,github,githubactions,linux,vscode" alt="skills" />
+  <img src="https://skillicons.dev/icons?i=python,js,ts,react,nextjs,tailwind,postgres,html,css,fastapi,git,github,githubactions,linux,vscode" alt="skills" />
 </p>
 
 <details>
@@ -121,11 +177,12 @@ Each README documents what the evaluation caught, the fixes, and the limitations
 
 | Area | Skills |
 |---|---|
-| **Languages** | Python, JavaScript, SQL, HTML/CSS |
+| **Languages** | Python, TypeScript, JavaScript, SQL, HTML/CSS |
 | **AI / ML** | LLM agents, retrieval-augmented generation, text-to-SQL, embeddings, prompt engineering, evaluation |
-| **Models & Platforms** | Ollama, Gemini API, Flowise, n8n |
-| **Frameworks** | FastAPI, Streamlit, Gradio |
-| **Tools** | Git, GitHub Actions, GitHub Pages, pytest, Linux |
+| **Models & Platforms** | Ollama, Gemini, Groq, Cerebras, Mistral, OpenRouter, Flowise, n8n |
+| **Frameworks** | Next.js, React, Tailwind CSS, FastAPI, Streamlit, Gradio |
+| **Databases** | Postgres (Neon), SQLite, Drizzle ORM |
+| **Tools** | Git, GitHub Actions, GitHub Pages, Vercel, pytest, Vitest, Linux |
 
 </details>
 
@@ -133,6 +190,7 @@ Each README documents what the evaluation caught, the fixes, and the limitations
 
 ### Currently
 
+- Improving SynqAI, a multi-provider AI chat that never runs out of free quota
 - Building agent systems that verify and correct their own output
 - Evaluating local LLMs on constrained hardware
 - Looking for AI/ML internships and collaborations
