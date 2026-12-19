@@ -8,7 +8,6 @@
 
 <a href="https://www.linkedin.com/in/geeti-aa697325b"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
 <a href="https://synqai-nu.vercel.app"><img src="https://img.shields.io/badge/SynqAI-Live_App-8B5CF6?style=for-the-badge&logo=vercel&logoColor=white" alt="SynqAI live app" /></a>
-<a href="https://geetichahal.github.io/flowforge/"><img src="https://img.shields.io/badge/FlowForge-Live_Demo-2F81F7?style=for-the-badge&logo=githubpages&logoColor=white" alt="FlowForge live demo" /></a>
 <img src="https://img.shields.io/badge/Open_to-Internships-2EA44F?style=for-the-badge" alt="Open to internships" />
 
 </div>
